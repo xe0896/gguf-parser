@@ -12,12 +12,24 @@ public class StreamHandler {
       return Long.reverseBytes(in.readLong());
    }
 
+   public static float read32Float(DataInputStream in) throws IOException {
+      return Float.intBitsToFloat(readInt(in));
+   }
+
+   public static double read64Float(DataInputStream in) throws IOException {
+      return Double.longBitsToDouble(readLong(in));
+   }
+
    public static int readUnsignedByte(DataInputStream in) throws IOException {
       return in.readUnsignedByte();
    }
 
    public static byte readByte(DataInputStream in) throws IOException {
       return in.readByte();
+   }
+
+   public static long readUnsignedInt(DataInputStream in) throws IOException {
+      return Integer.toUnsignedLong(Integer.reverseBytes(in.readInt()));
    }
 
    // gguf is little endian so we do .reverseBytes

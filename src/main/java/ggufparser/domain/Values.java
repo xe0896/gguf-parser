@@ -89,4 +89,80 @@ class Values {
          this.value = StreamHandler.readInt(in);
       }
    }
+
+   class float32 extends Value {
+      public final float value;
+
+      float32(DataInputStream in, int id) throws IOException {
+         super(GGUF.fromId(id));
+         this.value = StreamHandler.read32Float(in);
+      }
+   }
+
+   class bool extends Value {
+      public final boolean value;
+
+      bool(DataInputStream in, int id) throws IOException {
+         super(GGUF.fromId(id));
+         byte b = StreamHandler.readByte(in);
+         if (b == 0) {
+            this.value = false;
+         } else if (b == 1) {
+            this.value = true;
+         } else {
+            throw new IllegalArgumentException("Expected true or false (1 or 0)");
+         }
+      }
+   }
+
+   class string extends Value {
+      public final String value;
+
+      string(DataInputStream in, int id) throws IOException {
+         super(GGUF.fromId(id));
+         this.value = StreamHandler.readString(in);
+      }
+   }
+
+   class array extends Value {
+      public final boolean value;
+
+      array(DataInputStream in, int id) throws IOException {
+         super(GGUF.fromId(id));
+         int elemType = StreamHandler.readInt(in);
+         long len = StreamHandler.readLong(in);
+
+         for (int i = 0; i < len; i++) {
+
+         }
+      }
+   }
+
+   class uint64 extends Value {
+      public final long value;
+
+      uint64(DataInputStream in, int id) throws IOException {
+         super(GGUF.fromId(id));
+         // When reading we do Long.toUnsignedString
+         this.value = StreamHandler.readLong(in);
+      }
+   }
+
+   class int64 extends Value {
+      public final long value;
+
+      int64(DataInputStream in, int id) throws IOException {
+         super(GGUF.fromId(id));
+         this.value = StreamHandler.readLong(in);
+      }
+   }
+
+   class float64 extends Value {
+      public final double value;
+
+      float64(DataInputStream in, int id) throws IOException {
+         super(GGUF.fromId(id));
+         this.value = StreamHandler.read64Float(in);
+      }
+   }
 }
